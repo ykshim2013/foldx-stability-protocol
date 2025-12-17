@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+title: FoldX Protein Stability Protocol
+message: >-
+  If you use this protocol in your research, please cite
+  both this repository and the FoldX publications.
+type: software
+authors:
+  - family-names: ""
+    given-names: ""
+    orcid: ""
+repository-code: https://github.com/yourusername/foldx-stability-protocol
+abstract: >-
+  A comprehensive, reproducible workflow for predicting
+  protein stability changes (ΔΔG) upon mutation using FoldX.
+  Includes scripts for batch processing, result extraction,
+  and statistical analysis.
+keywords:
+  - protein stability
+  - FoldX
+  - variant effect prediction
+  - computational biology
+  - structural biology
+license: MIT
+version: 1.0.0
+date-released: 2025-12-17
+references:
+  - type: article
+    title: "FoldX 5.0: working with RNA, small molecules and a new graphical interface"
+    authors:
+      - family-names: Delgado
+        given-names: Javier
+      - family-names: Radusky
+        given-names: Leandro G
+      - family-names: Cianferoni
+        given-names: Damiano
+      - family-names: Serrano
+        given-names: Luis
+    journal: Bioinformatics
+    year: 2019
+    volume: 35
+    issue: 20
+    start: 4168
+    end: 4169
+    doi: 10.1093/bioinformatics/btz184
+  - type: article
+    title: "The FoldX web server: an online force field"
+    authors:
+      - family-names: Schymkowitz
+        given-names: Joost
+      - family-names: Borg
+        given-names: Jesper
+      - family-names: Stricher
+        given-names: Francois
+      - family-names: Nys
+        given-names: Robby
+      - family-names: Rousseau
+        given-names: Frederic
+      - family-names: Serrano
+        given-names: Luis
+    journal: Nucleic Acids Research
+    year: 2005
+    volume: 33
+    start: W382
+    end: W388
+    doi: 10.1093/nar/gki387

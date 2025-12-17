@@ -1,0 +1,63 @@
+# FoldX outputs
+*.fxout
+*_Repair.pdb
+WT_*.pdb
+*_1.pdb
+*_2.pdb
+*_3.pdb
+*_4.pdb
+*_5.pdb
+*_6.pdb
+*_7.pdb
+*_8.pdb
+*_9.pdb
+*_10.pdb
+
+# Results directories
+results/
+output/
+
+# Logs
+*.log
+foldx.log
+
+# Temporary files
+*.tmp
+individual_list.txt
+positions.txt
+mutfile
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.eggs/
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config (keep example, ignore actual)
+config/foldx_config.sh
+
+# Large files
+*.xtc
+*.trr
+*.edr
