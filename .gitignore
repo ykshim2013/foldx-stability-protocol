@@ -61,3 +61,7 @@ config/foldx_config.sh
 *.xtc
 *.trr
 *.edr
+
+# Site-specific validation data must never be published
+skill/foldx-analysis/local/
+__pycache__/

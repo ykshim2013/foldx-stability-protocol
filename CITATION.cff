@@ -8,12 +8,14 @@ authors:
   - family-names: ""
     given-names: ""
     orcid: ""
-repository-code: https://github.com/yourusername/foldx-stability-protocol
+repository-code: https://github.com/ykshim2013/foldx-stability-protocol
 abstract: >-
   A comprehensive, reproducible workflow for predicting
   protein stability changes (ΔΔG) upon mutation using FoldX.
   Includes scripts for batch processing, result extraction,
-  and statistical analysis.
+  and statistical analysis. Version 2 adds a tested Python
+  pipeline (skill/foldx-analysis) with wild-type checking,
+  FoldX 5.1 output parsing and unit tests.
 keywords:
   - protein stability
   - FoldX
@@ -21,8 +23,8 @@ keywords:
   - computational biology
   - structural biology
 license: MIT
-version: 1.0.0
-date-released: 2025-12-17
+version: 2.0.0
+date-released: 2026-12-13
 references:
   - type: article
     title: "FoldX 5.0: working with RNA, small molecules and a new graphical interface"
