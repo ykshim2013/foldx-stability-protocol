@@ -2,6 +2,11 @@
 
 This guide explains how to interpret ΔΔG values from FoldX stability analysis.
 
+> **v2 note.** This is v1 guidance. The ΔΔG cut-offs below are conventions, not calibrated
+> decision rules. The earlier ΔΔG→ACMG table has been removed (see *Clinical Interpretation*).
+> For the v2 pipeline and its interpretation guidance, see
+> [`skill/foldx-analysis/SKILL.md`](../skill/foldx-analysis/SKILL.md).
+
 ---
 
 ## Understanding ΔΔG
@@ -58,14 +63,20 @@ Where:
 
 ### Pathogenicity Prediction
 
-For **clinical variant interpretation** (e.g., ACMG guidelines):
+For **clinical variant interpretation** (ACMG/AMP):
 
-| ΔΔG (kcal/mol) | Evidence Category | ACMG Code |
-|----------------|-------------------|-----------|
-| > 2.0 | Strong destabilizing | PP3 (supporting) |
-| 1.0 to 2.0 | Moderate destabilizing | PP3 (supporting, weak) |
-| -1.0 to 1.0 | Neutral/Uncertain | BP4 or no call |
-| < -1.0 | Stabilizing | BP4 (supporting) |
+ClinGen's calibration of computational evidence for PP3/BP4 derived score intervals for thirteen
+missense variant interpretation tools (Pejaver et al. 2022). No such calibrated interval exists for
+FoldX ΔΔG, so this guide does not map ΔΔG values to PP3 or BP4. A stabilizing or near-zero ΔΔG
+is not evidence of benignity: many pathogenic variants act through mechanisms other than
+destabilization (Gerasimavicius et al. 2020). Use a calibrated predictor for PP3/BP4. ΔΔG can
+inform a mechanistic hypothesis.
+
+- Pejaver V, Byrne AB, Feng BJ, et al. Calibration of computational tools for missense variant
+  pathogenicity classification and ClinGen recommendations for PP3/BP4 criteria.
+  *Am J Hum Genet*. 2022;109(12):2163-2177. doi:10.1016/j.ajhg.2022.10.013
+- Gerasimavicius L, Liu X, Marsh JA. Identification of pathogenic missense mutations using protein
+  stability predictors. *Sci Rep*. 2020;10:15387. doi:10.1038/s41598-020-72404-w
 
 ### Important Caveats
 
@@ -96,7 +107,7 @@ K135R: ΔΔG = 2.34 ± 0.45 kcal/mol (mean ± SD, n=10)
        Classification: Destabilizing
 ```
 
-**For group comparisons:**
+**For group comparisons** (format example only; the numbers are invented and are not results):
 ```
 Pathogenic (n=24): median ΔΔG = 3.45 kcal/mol (IQR: 1.8-5.2)
 Benign (n=16): median ΔΔG = 0.12 kcal/mol (IQR: -0.5-0.8)

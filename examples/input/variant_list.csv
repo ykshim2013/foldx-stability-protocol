@@ -1,11 +1,3 @@
-variant,chain,classification,notes
-K135R,A,pathogenic,Example pathogenic variant
-A112V,A,benign,Example benign variant
-D910G,A,pathogenic,Known destabilizing mutation
-R138G,A,pathogenic,Interface mutation
-I300V,A,benign,Conservative substitution
-G421R,A,pathogenic,Glycine to arginine
-Y506C,A,pathogenic,Tyrosine to cysteine
-E700Q,A,benign,Conservative charge change
-P905R,A,pathogenic,Proline disruption
-M709V,A,benign,Hydrophobic to hydrophobic
+variant,chain,classification
+K135R,A,group_A
+A112V,A,group_B
