@@ -3,7 +3,40 @@
 **A comprehensive, reproducible workflow for predicting protein stability changes (ΔΔG) upon mutation using FoldX.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![FoldX Version](https://img.shields.io/badge/FoldX-5.0-green.svg)](http://foldxsuite.crg.eu/)
+[![FoldX Version](https://img.shields.io/badge/FoldX-5.1%20tested-green.svg)](http://foldxsuite.crg.eu/)
+
+---
+
+## Validated pipeline (v2.0, recommended)
+
+[`skill/foldx-analysis/`](skill/foldx-analysis/) is a tested Python pipeline (RepairPDB → mutation
+files with a wild-type check → BuildModel → parsing). It can also be installed as a Claude Code
+skill. See [`skill/foldx-analysis/SKILL.md`](skill/foldx-analysis/SKILL.md) for the full workflow.
+
+```bash
+cd skill/foldx-analysis
+export FOLDX=/path/to/foldx                       # or pass --foldx to each script
+python3 scripts/run_foldx_repairpdb.py --input protein.pdb
+python3 scripts/generate_foldx_mutations.py --variants variants.csv --output muts \
+        --pdb protein_Repair.pdb                  # columns: wt_aa,position,mut_aa[,chain]
+python3 scripts/run_foldx_buildmodel.py --structure protein_Repair.pdb --mutation-dir muts \
+        --output results --workers 4              # 5 runs per variant
+python3 scripts/parse_foldx_results.py --foldx-dir results --output ddg.csv
+python3 -m unittest discover -s tests -v          # 19 tests, FoldX not required
+```
+
+What the validation covers (FoldX 5.1, macOS; details in `SKILL.md`):
+- **Parser**: 19 unit tests on real FoldX 5.1 output. On 247 SCN1A variants the results matched a
+  separately written parser (241/241 within rounding, r = 1.000000; same 6 FoldX failures).
+- **Reproducibility**: fresh BuildModel runs reproduced stored per-run ΔΔG exactly (max |diff| = 0).
+- **Wild-type check**: flagged exactly the 6 SCN1A variants FoldX rejected ("Specified residue not
+  found"). It stops these before FoldX runs.
+- **Reuse**: a clean copy ran end to end from another directory on a new protein (ZFHX3, PDB 2DA1).
+- **Not validated**: accuracy against experimental ΔΔG. Benchmark (e.g. S669; Pancotti et al.
+  2022) before citing predictive performance.
+
+Changes from v1 are listed in [CHANGELOG.md](CHANGELOG.md). The v1 shell workflow below is kept
+for reference.
 
 ---
 
@@ -29,11 +62,11 @@ FoldX is an empirical force field for predicting the change in free energy (ΔΔ
 
 ---
 
-## Quick Start
+## Quick Start (v1 shell workflow)
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/yourusername/foldx-stability-protocol.git
+git clone https://github.com/ykshim2013/foldx-stability-protocol.git
 cd foldx-stability-protocol
 
 # 2. Configure FoldX path
@@ -47,7 +80,7 @@ cp config/foldx_config.example.sh config/foldx_config.sh
 ./scripts/02_run_foldx_buildmodel.sh your_protein_Repair.pdb A K135R
 
 # 5. Extract and analyze results
-python scripts/03_extract_results.py results/
+python scripts/04_extract_results.py results/
 ```
 
 ---
@@ -59,29 +92,26 @@ foldx-stability-protocol/
 ├── README.md                    # This file
 ├── LICENSE                      # MIT License
 ├── CITATION.cff                 # Citation information
-├── docs/
-│   ├── FOLDX_PROTOCOL.md        # Complete methodology documentation
-│   ├── INTERPRETATION.md        # Guide to interpreting ΔΔG values
-│   ├── TROUBLESHOOTING.md       # Common issues and solutions
-│   └── REFERENCES.md            # Key literature references
-├── scripts/
-│   ├── 01_repair_structure.sh   # Structure preparation
-│   ├── 02_run_foldx_buildmodel.sh  # Single variant analysis
-│   ├── 03_run_foldx_batch.sh    # Batch processing
-│   ├── 04_extract_results.py    # Result extraction
-│   ├── 05_statistical_analysis.py  # Statistical summary
-│   └── utils/
-│       ├── parse_foldx_output.py
-│       └── generate_mutation_files.py
+├── CHANGELOG.md                 # Version history
+├── skill/foldx-analysis/        # v2 validated pipeline (see above)
+│   ├── SKILL.md                 # Workflow, validation record, references
+│   ├── scripts/                 # repair, mutation files + WT check, BuildModel, parser
+│   ├── references/              # FoldX 5.1 parameters, commands, file formats
+│   └── tests/                   # unit tests, real FoldX fixtures, full regression script
+├── docs/                        # v1 documentation
+│   ├── FOLDX_PROTOCOL.md
+│   ├── INTERPRETATION.md
+│   ├── TROUBLESHOOTING.md
+│   └── CONTRIBUTING.md
+├── scripts/                     # v1 shell workflow
+│   ├── 01_repair_structure.sh
+│   ├── 02_run_foldx_buildmodel.sh
+│   ├── 03_run_foldx_batch.sh
+│   ├── 04_extract_results.py
+│   └── 05_statistical_analysis.py
 ├── config/
-│   ├── foldx_config.example.sh  # Configuration template
-│   └── rotabase.txt             # FoldX rotamer library (if needed)
-└── examples/
-    ├── input/
-    │   ├── example_protein.pdb
-    │   └── variant_list.csv
-    └── output/
-        └── example_results.csv
+│   └── foldx_config.example.sh
+└── examples/input/variant_list.csv
 ```
 
 ---
@@ -89,7 +119,7 @@ foldx-stability-protocol/
 ## Requirements
 
 ### Software
-- **FoldX 5.0+** - [Academic license required](http://foldxsuite.crg.eu/)
+- **FoldX 5.0+** - [Academic license required](http://foldxsuite.crg.eu/) (v2 pipeline tested with FoldX 5.1)
 - **Python 3.8+** - For analysis scripts
 - **Bash** - For shell scripts (Linux/macOS/WSL)
 
@@ -155,14 +185,22 @@ python scripts/05_statistical_analysis.py summary.csv --output final_results.csv
 
 ## Interpretation Guide
 
-### ΔΔG Thresholds
+### ΔΔG and pathogenicity
 
-| ΔΔG (kcal/mol) | Effect | Interpretation |
-|----------------|--------|----------------|
-| > 2.0 | Highly destabilizing | Likely pathogenic |
-| 1.0 to 2.0 | Moderately destabilizing | Possibly pathogenic |
-| -1.0 to 1.0 | Neutral | Benign or VUS |
-| < -1.0 | Stabilizing | Likely benign |
+The v1 table that mapped ΔΔG ranges to "likely pathogenic" or "likely benign" has been removed.
+Destabilization is only one disease mechanism. In a test of 13 stability predictors, FoldX was
+the best at separating pathogenic from benign variants. Still, its usefulness varied widely
+between proteins, and it was inferior to the best general variant effect predictors. The authors
+attribute this mainly to pathogenic mechanisms other than destabilization (Gerasimavicius et al.
+2020). Accuracy against experimental ΔΔG also depends on the benchmark set (Pancotti et al. 2022).
+Report ΔΔG as a continuous value with its SD and number of runs, and do not use it alone for
+variant classification.
+
+- Gerasimavicius L, Liu X, Marsh JA. Identification of pathogenic missense mutations using protein
+  stability predictors. *Sci Rep*. 2020;10:15387. doi:10.1038/s41598-020-72404-w
+- Pancotti C, Benevenuta S, Birolo G, et al. Predicting protein stability changes upon
+  single-point mutation: a thorough comparison of the available tools on a new dataset.
+  *Brief Bioinform*. 2022;23(2):bbab555. doi:10.1093/bib/bbab555
 
 ### Statistical Reporting
 
@@ -259,7 +297,7 @@ Contributions are welcome! Please see [CONTRIBUTING.md](docs/CONTRIBUTING.md) fo
 
 ## Support
 
-- **Issues:** [GitHub Issues](https://github.com/yourusername/foldx-stability-protocol/issues)
+- **Issues:** [GitHub Issues](https://github.com/ykshim2013/foldx-stability-protocol/issues)
 - **FoldX Support:** http://foldxsuite.crg.eu/
 - **Documentation:** See [docs/](docs/) folder
 

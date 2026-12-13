@@ -61,3 +61,7 @@ config/foldx_config.sh
 *.xtc
 *.trr
 *.edr
+
+# Keep the real FoldX outputs used as unit-test fixtures
+!skill/foldx-analysis/tests/fixtures/
+!skill/foldx-analysis/tests/fixtures/**
